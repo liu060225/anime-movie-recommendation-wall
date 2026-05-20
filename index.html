@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影/动漫推荐墙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            animation: gradient-shift 3s ease infinite;
+        }
+
+        header p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(30deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab:hover, .tab.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff9ff3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 107, 107, 0.5);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .card-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #48dbfb, #ff9ff3);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+        }
+
+        .card-description {
+            color: #a0a0a0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #707070;
+        }
+
+        .rating {
+            color: #feca57;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #606060;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎬 电影/动漫推荐墙</h1>
+        <p>探索精彩的影视世界，发现属于你的故事</p>
+    </header>
+
+    <div class="container">
+        <div class="category-tabs">
+            <button class="tab active" onclick="filterCards('all')">全部</button>
+            <button class="tab" onclick="filterCards('movie')">🎥 电影</button>
+            <button class="tab" onclick="filterCards('anime')">📺 动漫</button>
+        </div>
+
+        <div class="card-grid" id="cardGrid">
+            <div class="card" data-category="movie">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Interstellar%20movie%20poster%20space%20black%20hole%20cinematic&image_size=landscape_16_9" alt="星际穿越" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">电影</div>
+                    <h3 class="card-title">星际穿越</h3>
+                    <p class="card-description">一部关于爱与时间的科幻史诗，讲述宇航员穿越虫洞寻找新家园的故事，视觉震撼，情感深刻。</p>
+                    <div class="card-info">
+                        <span>2014</span>
+                        <span class="rating">⭐ 9.4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="anime">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Spirited%20Away%20anime%20bathhouse%20magical%20fantasy%20Studio%20Ghibli&image_size=landscape_16_9" alt="千与千寻" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">动漫</div>
+                    <h3 class="card-title">千与千寻</h3>
+                    <p class="card-description">吉卜力经典作品，少女千寻在神灵世界的冒险之旅，充满奇幻与温情，探讨成长与勇气。</p>
+                    <div class="card-info">
+                        <span>2001</span>
+                        <span class="rating">⭐ 9.4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="movie">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Parasite%20movie%20thriller%20dark%20comedy%20Korean%20cinema&image_size=landscape_16_9" alt="寄生虫" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">电影</div>
+                    <h3 class="card-title">寄生虫</h3>
+                    <p class="card-description">奥斯卡最佳影片，讲述底层家庭通过精心策划渗透富人生活的黑色幽默故事，揭露社会阶层差异。</p>
+                    <div class="card-info">
+                        <span>2019</span>
+                        <span class="rating">⭐ 9.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="anime">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Attack%20on%20Titan%20anime%20giant%20monsters%20epic%20battle%20dark%20fantasy&image_size=landscape_16_9" alt="进击的巨人" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">动漫</div>
+                    <h3 class="card-title">进击的巨人</h3>
+                    <p class="card-description">人类与巨人的生存之战，剧情跌宕起伏，充满悬念与反转，探讨自由与命运的深刻主题。</p>
+                    <div class="card-info">
+                        <span>2013</span>
+                        <span class="rating">⭐ 9.3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="movie">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Inception%20movie%20dream%20heist%20sci-fi%20city%20bending%20surreal&image_size=landscape_16_9" alt="盗梦空间" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">电影</div>
+                    <h3 class="card-title">盗梦空间</h3>
+                    <p class="card-description">诺兰神作，深入梦境层层嵌套，挑战观众智商的烧脑巨作，视觉特效震撼人心。</p>
+                    <div class="card-info">
+                        <span>2010</span>
+                        <span class="rating">⭐ 9.3</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="anime">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Your%20Name%20anime%20comet%20romance%20beautiful%20sky%20Tokyo&image_size=landscape_16_9" alt="你的名字" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">动漫</div>
+                    <h3 class="card-title">你的名字</h3>
+                    <p class="card-description">新海诚巅峰之作，跨越时空的青春爱情故事，画面唯美动人，音乐直击心灵。</p>
+                    <div class="card-info">
+                        <span>2016</span>
+                        <span class="rating">⭐ 9.1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="movie">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=The%20Shawshank%20Redemption%20prison%20hope%20friendship%20dramatic&image_size=landscape_16_9" alt="肖申克的救赎" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">电影</div>
+                    <h3 class="card-title">肖申克的救赎</h3>
+                    <p class="card-description">IMDb评分第一，讲述银行家含冤入狱后通过智慧和毅力获得自由的故事，诠释希望的力量。</p>
+                    <div class="card-info">
+                        <span>1994</span>
+                        <span class="rating">⭐ 9.7</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="anime">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Death%20Note%20anime%20mysterious%20notebook%20dark%20thriller%20cat%20mouse&image_size=landscape_16_9" alt="死亡笔记" class="card-image">
+                <div class="card-content">
+                    <div class="card-category">动漫</div>
+                    <h3 class="card-title">死亡笔记</h3>
+                    <p class="card-description">天才少年与死神的致命游戏，智斗剧情扣人心弦，探讨正义与邪恶的边界。</p>
+                    <div class="card-info">
+                        <span>2006</span>
+                        <span class="rating">⭐ 9.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🎬 电影/动漫推荐墙 - 探索精彩影视世界</p>
+    </footer>
+
+    <script>
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.card');
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
